@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코칭포레스트 · 코칭 도구 모음</title>
+<meta name="description" content="이한주 코치가 만든 코칭·워크숍 웹 도구 모음">
+<meta property="og:title" content="코칭포레스트 · 코칭 도구 모음">
+<meta property="og:description" content="코칭 대화 연습, 워크숍 참여 도구, 코칭 질문 카드를 한곳에서">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --paper:#fffdf8;
+    --ink:#1f2a24;
+    --muted:#5f6b63;
+    --line:#ddd6c8;
+    --forest:#24503b;
+    --forest-2:#3b7356;
+    --moss:#e3ecdf;
+    --amber:#c98a2b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:'Noto Sans KR',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ── Header ── */
+  header{
+    background:var(--forest);
+    color:#f4f1ea;
+    padding:56px 0 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;right:-60px;bottom:-80px;
+    width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:.14em;font-weight:500;
+    color:#bcd3c4;margin:0 0 10px;
+  }
+  h1{
+    font-family:'Noto Serif KR',serif;
+    font-size:clamp(28px,5vw,42px);
+    line-height:1.25;margin:0 0 14px;font-weight:700;
+  }
+  .lead{max-width:620px;color:#dfe8e1;margin:0;font-size:16px}
+  .stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;font-size:14px;color:#cfe0d5}
+  .stats b{color:#fff;font-size:18px;margin-right:4px}
+
+  /* ── Controls ── */
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:rgba(244,241,234,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+  }
+  .controls .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{
+    flex:1 1 220px;min-width:0;
+    border:1px solid var(--line);background:var(--paper);
+    border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--ink);
+  }
+  .search:focus{outline:2px solid var(--forest-2);outline-offset:1px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--paper);color:var(--muted);
+    border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+
+  /* ── Sections ── */
+  main{padding-top:8px}
+  section{margin-top:40px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  h2{font-size:21px;margin:0;font-weight:700}
+  .count{font-size:13px;color:var(--muted)}
+  .sec-desc{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+
+  .grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  }
+  .card{
+    display:flex;flex-direction:column;gap:8px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    min-height:150px;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-2px);
+    border-color:var(--forest-2);
+    box-shadow:0 8px 24px rgba(36,80,59,.12);
+    outline:none;
+  }
+  .card-top{display:flex;align-items:center;gap:10px}
+  .icon{
+    width:40px;height:40px;flex:none;border-radius:12px;
+    display:grid;place-items:center;font-size:21px;
+    background:var(--moss);
+  }
+  .card h3{font-size:16.5px;margin:0;line-height:1.35;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  .tag{
+    font-size:12px;border-radius:6px;padding:2px 8px;
+    background:#efe9dc;color:#6b5b3e;
+  }
+  .tag.ai{background:#f6e7cf;color:#8a5a12}
+  .credit{font-size:12.5px;color:var(--forest-2);font-weight:500}
+  .go{margin-left:auto;font-size:13px;color:var(--forest);font-weight:500}
+
+  .empty{display:none;text-align:center;color:var(--muted);padding:48px 0}
+
+  /* ── Footer ── */
+  .about{
+    margin-top:56px;padding:22px 0;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14px;
+  }
+  .copyright{
+    position:fixed;left:0;right:0;bottom:0;z-index:100;
+    background:var(--ink);color:#d9e2dc;
+    text-align:center;font-size:12.5px;padding:10px 12px;
+  }
+
+  @media (max-width:560px){
+    header{padding:40px 0 32px}
+    .grid{grid-template-columns:1fr}
+    .card{min-height:auto}
+  }
+  @media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">COACHING FOREST · TOOLBOX</p>
+    <h1>코칭 도구 모음</h1>
+    <p class="lead">코칭 현장과 워크숍에서 직접 쓰려고 만든 웹 도구들입니다. 설치 없이 휴대폰이나 PC 브라우저에서 바로 열어 쓸 수 있습니다.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="도구 이름이나 설명으로 찾기" aria-label="도구 검색">
+    <div class="chips" id="chips" role="group" aria-label="분류"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<p class="empty wrap" id="empty">찾는 도구가 없습니다. 다른 낱말로 검색해 보세요.</p>
+
+<div class="wrap about">
+  모든 도구는 이한주 코치(코칭포레스트)가 만들었습니다. 페이스월은 임혜연 님의 원작을 바탕으로 했습니다.<br>
+  문의: <a href="mailto:hannjoo@gmail.com">hannjoo@gmail.com</a>
+</div>
+
+<div class="copyright">© Hannjoo Lee, KSC/PCC · hannjoo@gmail.com</div>
+
+<script>
+const SECTIONS = [
+  {
+    id:'practice', name:'코칭 대화 연습',
+    desc:'AI 상대와 코칭 대화를 연습해 보는 공간입니다. Claude에서 열립니다.',
+    items:[
+      {icon:'🎓', title:'코칭 대화 연습실 – 전문코치용', desc:'전문코치가 실제 세션처럼 코칭 대화를 연습합니다.', url:'https://claude.ai/artifact/X7986eTpyewKTjmiQU7Kaq', ai:true},
+      {icon:'🏢', title:'코칭 대화 연습실 – 조직용', desc:'조직 리더가 구성원과의 코칭 대화를 연습합니다.', url:'https://claude.ai/artifact/79yRUfV7otQiTnAeuhpDjK', ai:true},
+      {icon:'🎯', title:'SMART 코칭 대화 연습실 – 조직용', desc:'SMART 목표 설정 흐름으로 코칭 대화를 연습합니다.', url:'https://claude.ai/artifact/BZtLTgGNzHqnpbrH6Maj3c', ai:true},
+      {icon:'🌱', title:'GROW 코칭 대화 연습실 – 조직용', desc:'GROW 모델 네 단계를 따라 코칭 대화를 연습합니다.', url:'https://claude.ai/artifact/Wnap97Jodnym35W5tEj3AY', ai:true},
+      {icon:'🤝', title:'후배와의 대화 연습실', desc:'선배로서 후배와 나누는 대화를 미리 연습합니다.', url:'https://claude.ai/artifact/C14BU272DrdaedvuUTn4dj', ai:true},
+      {icon:'☕', title:'코칭 대화 연습실 – 일상용', desc:'가족·친구와의 일상 대화에 코칭 방식을 적용해 봅니다.', url:'https://claude.ai/artifact/PbAXvf1CnHoiJgjS7eVjwa', ai:true},
+    ]
+  },
+  {
+    id:'workshop', name:'워크숍·그룹 도구',
+    desc:'강의나 그룹코칭에서 참여자가 각자 휴대폰으로 함께 쓰는 도구입니다.',
+    items:[
+      {icon:'🚦', title:'신호등', desc:'찬성·보류·반대를 신호등 색으로 한눈에 표시합니다.', url:'https://hjsignal.pages.dev/'},
+      {icon:'🔋', title:'배터리 척도', desc:'지금 내 상태를 5단계 배터리로 나타냅니다.', url:'https://hj5scale.pages.dev/'},
+      {icon:'💗', title:'감정 카드', desc:'60개 감정 낱말 가운데 지금 내 마음에 맞는 말을 고릅니다.', url:'https://coachhj.github.io/emotion/'},
+      {icon:'🖼️', title:'이미지카드 고르기', desc:'사진 카드 중 마음이 가는 것을 골라 이야기를 엽니다.', url:'https://coachhj.github.io/pictures/'},
+      {icon:'🎭', title:'가면의 원탁', desc:'가명으로 참여해 각자의 안건을 익명으로 나누는 원탁 게임입니다.', url:'https://coachhj.github.io/persona/'},
+      {icon:'🙂', title:'페이스월', desc:'참여자가 그린 얼굴이 한 벽에 함께 모이는 참여형 월입니다.', url:'https://coachhj.github.io/facewall/', credit:'원작: 임혜연 님'},
+      {icon:'🔔', title:'할리갈리', desc:'각자 휴대폰으로 접속해 함께 즐기는 실시간 할리갈리입니다.', url:'https://coachhj.github.io/halli/'},
+    ]
+  },
+  {
+    id:'cards', name:'질문·문구 카드',
+    desc:'코칭 질문과 힘이 되는 문장을 넘겨 보고 복사해 쓸 수 있습니다.',
+    items:[
+      {icon:'❓', title:'코칭 질문 104', desc:'코칭 대화 6단계에 맞춘 질문 104개입니다.', url:'https://coachhj.github.io/question/'},
+      {icon:'🧭', title:'리더십 Q&A 100', desc:'팀장이 자주 마주하는 고민 100가지와 답입니다.', url:'https://coachhj.github.io/teamissue/'},
+      {icon:'💪', title:'격려 문구 100', desc:'필요한 순간에 건넬 격려의 말 100개입니다.', url:'https://coachhj.github.io/courage100/'},
+      {icon:'📜', title:'인생 명언 100', desc:'곱씹어 볼 만한 명언 100개를 넘겨 보고 복사합니다.', url:'https://coachhj.github.io/quote/'},
+    ]
+  },
+  {
+    id:'utility', name:'생활·업무 도구',
+    desc:'정리하고, 소개하고, 몸을 움직이는 데 쓰는 도구입니다.',
+    items:[
+      {icon:'🧠', title:'온라인 마인드맵', desc:'생각을 가지 쳐서 펼치고 정리하는 마인드맵입니다.', url:'https://coachhj.github.io/mindmaps/'},
+      {icon:'📇', title:'디지털 명함 만들기', desc:'휴대폰으로 주고받는 나만의 디지털 명함을 만듭니다.', url:'https://coachhj.github.io/namecards/'},
+      {icon:'⏱️', title:'인터벌 타이머', desc:'운동과 휴식 구간을 한국어 음성으로 세어 줍니다.', url:'https://coachhj.github.io/interval/'},
+    ]
+  },
+];
+
+const $ = s => document.querySelector(s);
+let active = 'all';
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function cardHTML(it){
+  return `<a class="card" href="${esc(it.url)}" target="_blank" rel="noopener">
+    <div class="card-top"><span class="icon" aria-hidden="true">${it.icon}</span><h3>${esc(it.title)}</h3></div>
+    <p>${esc(it.desc)}</p>
+    <div class="meta">
+      ${it.ai ? '<span class="tag ai">Claude 아티팩트</span>' : '<span class="tag">웹앱</span>'}
+      ${it.credit ? `<span class="credit">${esc(it.credit)}</span>` : ''}
+      <span class="go">열기 ↗</span>
+    </div>
+  </a>`;
+}
+
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  let shown = 0;
+  $('#main').innerHTML = SECTIONS.map(sec=>{
+    if(active!=='all' && active!==sec.id) return '';
+    const items = sec.items.filter(it=>!q || (it.title+' '+it.desc+' '+(it.credit||'')).toLowerCase().includes(q));
+    if(!items.length) return '';
+    shown += items.length;
+    return `<section id="${sec.id}">
+      <div class="sec-head"><h2>${sec.name}</h2><span class="count">${items.length}개</span></div>
+      <p class="sec-desc">${sec.desc}</p>
+      <div class="grid">${items.map(cardHTML).join('')}</div>
+    </section>`;
+  }).join('');
+  $('#empty').style.display = shown ? 'none' : 'block';
+}
+
+function init(){
+  const total = SECTIONS.reduce((n,s)=>n+s.items.length,0);
+  const ai = SECTIONS.reduce((n,s)=>n+s.items.filter(i=>i.ai).length,0);
+  $('#stats').innerHTML = `<span><b>${total}</b>개 도구</span><span><b>${SECTIONS.length}</b>개 분류</span><span><b>${ai}</b>개 AI 연습실</span>`;
+
+  const chips = [{id:'all',name:'전체'}, ...SECTIONS.map(s=>({id:s.id,name:s.name}))];
+  $('#chips').innerHTML = chips.map(c=>`<button class="chip" data-id="${c.id}" aria-pressed="${c.id==='all'}">${c.name}</button>`).join('');
+  $('#chips').addEventListener('click',e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    active = b.dataset.id;
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    render();
+  });
+  $('#q').addEventListener('input',render);
+  render();
+}
+init();
+</script>
+</body>
+</html>
