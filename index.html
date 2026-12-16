@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1e2a4a">
 <title>이한주 코치의 코칭 도구 모음</title>
 <meta name="description" content="이한주 코치가 만든 코칭·워크숍 웹 도구 모음">
 <meta property="og:title" content="이한주 코치의 코칭 도구 모음">
@@ -12,179 +14,296 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f1ea;
-    --paper:#fffdf8;
-    --ink:#1f2a24;
-    --muted:#5f6b63;
-    --line:#ddd6c8;
-    --forest:#1e2a4a;
-    --forest-2:#3a4f80;
-    --moss:#e4e8f2;
-    --amber:#c98a2b;
-    --radius:16px;
+    color-scheme: light dark;
+
+    --navy: #1e2a4a;
+    --navy-deep: #141c33;
+
+    --bg:       light-dark(#f5f6f9, #0f1424);
+    --surface:  light-dark(#ffffff, #182039);
+    --ink:      light-dark(#1b2236, #e9ecf4);
+    --muted:    light-dark(#5a6276, #a7afc4);
+    --line:     light-dark(#e1e4ec, #2a3454);
+    --accent:   light-dark(#2f4a8a, #9db4ff);
+    --accent-soft: light-dark(#e8edf8, #23305a);
+    --chip-on-bg:  light-dark(#1e2a4a, #9db4ff);
+    --chip-on-ink: light-dark(#ffffff, #0f1424);
+
+    /* 분류별 포인트 색 */
+    --c-practice: light-dark(#3a5bd9, #8fa6ff);
+    --c-workshop: light-dark(#0f8a7a, #5fd6c4);
+    --c-cards:    light-dark(#c2672b, #f3a46f);
+    --c-utility:  light-dark(#7a4bc4, #c3a3ff);
+
+    --radius: 1.25rem;
+    --shadow: 0 1px 2px rgb(20 28 51 / .06), 0 8px 24px rgb(20 28 51 / .06);
+    --shadow-hover: 0 2px 4px rgb(20 28 51 / .08), 0 16px 40px rgb(20 28 51 / .14);
+
+    accent-color: var(--accent);
+    view-transition-name: none;
   }
-  *{box-sizing:border-box}
+
+  *,*::before,*::after{box-sizing:border-box}
   html,body{margin:0}
   body{
     font-family:'Noto Sans KR',system-ui,sans-serif;
+    font-size:1rem;
+    line-height:1.6;
     background:var(--bg);
     color:var(--ink);
-    line-height:1.6;
     -webkit-font-smoothing:antialiased;
     word-break:keep-all;
-    padding-bottom:64px;
+    overflow-wrap:break-word;
+    padding-bottom:3.5rem;
   }
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{width:min(100% - 2.5rem, 72rem);margin-inline:auto}
 
   /* ── Header ── */
-  header{
-    background:var(--forest);
-    color:#f4f1ea;
-    padding:56px 0 44px;
+  .hero{
+    color:#f3f5fb;
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(110 140 230 / .28), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 120%, rgb(60 90 190 / .30), transparent 60%),
+      linear-gradient(160deg, #22305a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    padding-block:clamp(2.5rem, 1.5rem + 4vw, 4rem);
     position:relative;
-    overflow:hidden;
+    isolation:isolate;
   }
-  header::after{
-    content:"";
-    position:absolute;right:-60px;bottom:-80px;
-    width:320px;height:320px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);
+  .hero::before{
+    /* 은은한 점 패턴 */
+    content:"";position:absolute;inset:0;z-index:-1;
+    background-image:radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(to bottom, #000, transparent 85%);
   }
+  .hero-row{display:flex;align-items:center;gap:clamp(1.5rem, 4vw, 3.5rem)}
+  .hero-text{flex:1;min-width:0}
   h1{
-    font-size:clamp(28px,5vw,42px);
-    line-height:1.25;margin:0 0 14px;font-weight:900;letter-spacing:-.01em;
+    font-size:clamp(1.875rem, 1.2rem + 3vw, 3.25rem);
+    line-height:1.2;
+    font-weight:900;
+    letter-spacing:-.02em;
+    margin:0 0 1rem;
+    text-wrap:balance;
   }
-  .head-row{display:flex;align-items:center;gap:32px;position:relative;z-index:1}
-  .head-text{flex:1;min-width:0}
+  .lead{
+    max-width:38rem;margin:0;
+    font-size:clamp(1rem, .95rem + .3vw, 1.125rem);
+    color:rgb(232 237 250 / .86);
+    text-wrap:pretty;
+  }
+  .stats{display:flex;flex-wrap:wrap;gap:.625rem;margin:1.75rem 0 0;padding:0;list-style:none}
+  .stats li{
+    display:flex;align-items:baseline;gap:.375rem;
+    padding:.5rem .95rem;border-radius:999px;
+    background:rgb(255 255 255 / .08);
+    border:1px solid rgb(255 255 255 / .14);
+    font-size:.9375rem;color:rgb(232 237 250 / .9);
+  }
+  .stats b{font-size:1.125rem;color:#fff;font-weight:700}
+
   .qr{
-    flex:none;width:168px;text-align:center;
-    background:#fff;border-radius:14px;padding:12px 12px 8px;
-    box-shadow:0 6px 20px rgba(0,0,0,.18);
+    flex:none;width:11rem;margin:0;
+    background:#fff;color:var(--navy);
+    border-radius:1.25rem;padding:.9rem .9rem .7rem;
+    box-shadow:0 18px 40px rgb(0 0 0 / .28);
+    text-align:center;
   }
   .qr svg{display:block;width:100%;height:auto}
-  .qr span{display:block;margin-top:6px;font-size:14px;color:#1e2a4a;font-weight:500}
-  .lead{max-width:640px;color:#dde3f0;margin:0;font-size:17px}
-  .stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;font-size:15px;color:#c9d2e6}
-  .stats b{color:#fff;font-size:20px;margin-right:4px}
+  .qr figcaption{margin-top:.5rem;font-size:.875rem;font-weight:500}
 
-  /* ── Controls ── */
-  .controls{
-    position:sticky;top:0;z-index:10;
-    background:rgba(244,241,234,.94);
-    backdrop-filter:blur(8px);
+  /* ── Toolbar ── */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter:blur(14px) saturate(1.4);
     border-bottom:1px solid var(--line);
-    padding:14px 0;
+    padding-block:.875rem;
   }
-  .controls .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .toolbar .wrap{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
   .search{
-    flex:1 1 220px;min-width:0;
-    border:1px solid var(--line);background:var(--paper);
-    border-radius:999px;padding:11px 18px;font:inherit;font-size:16px;color:var(--ink);
+    flex:1 1 15rem;min-width:0;position:relative;
   }
-  .search:focus{outline:2px solid var(--forest-2);outline-offset:1px}
-  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .search svg{
+    position:absolute;left:1rem;top:50%;translate:0 -50%;
+    width:1.125rem;height:1.125rem;color:var(--muted);pointer-events:none;
+  }
+  .search input{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;
+    padding:.7rem 1.1rem .7rem 2.75rem;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus-visible{
+    outline:none;border-color:var(--accent);
+    box-shadow:0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem}
   .chip{
-    border:1px solid var(--line);background:var(--paper);color:var(--muted);
-    border-radius:999px;padding:8px 15px;font:inherit;font-size:15px;cursor:pointer;
+    font:inherit;font-size:.9375rem;cursor:pointer;
+    color:var(--muted);background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;
+    padding:.5rem 1rem;
+    transition:background-color .15s, color .15s, border-color .15s;
   }
-  .chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+  .chip:hover{color:var(--ink);border-color:color-mix(in oklab, var(--accent) 40%, var(--line))}
+  .chip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-ink)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .visually-hidden{
+    position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+  }
 
   /* ── Sections ── */
-  main{padding-top:8px}
-  section{margin-top:40px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-  h2{font-size:23px;margin:0;font-weight:700}
-  .count{font-size:14px;color:var(--muted)}
-  .sec-desc{color:var(--muted);font-size:16px;margin:0 0 18px}
+  main{padding-top:.5rem}
+  .group{margin-top:3rem;--c:var(--accent)}
+  .group[data-id="practice"]{--c:var(--c-practice)}
+  .group[data-id="workshop"]{--c:var(--c-workshop)}
+  .group[data-id="cards"]{--c:var(--c-cards)}
+  .group[data-id="utility"]{--c:var(--c-utility)}
+  .group-head{display:flex;align-items:center;gap:.75rem;margin-bottom:.25rem}
+  .group-head::before{
+    content:"";width:.625rem;height:.625rem;border-radius:50%;
+    background:var(--c);box-shadow:0 0 0 5px color-mix(in oklab, var(--c) 18%, transparent);
+  }
+  h2{font-size:1.5rem;line-height:1.3;font-weight:700;margin:0;letter-spacing:-.01em}
+  .count{font-size:.875rem;color:var(--muted);font-weight:500}
+  .group-desc{color:var(--muted);margin:0 0 1.25rem;font-size:1rem;text-wrap:pretty}
 
   .grid{
-    display:grid;gap:14px;
-    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    list-style:none;margin:0;padding:0;
+    display:grid;gap:1rem;
+    grid-template-columns:repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
   }
+  .grid > li{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+
+  /* ── Card ── */
   .card{
-    display:flex;flex-direction:column;gap:8px;
-    background:var(--paper);
+    position:relative;
+    display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.6rem;
+    background:var(--surface);
     border:1px solid var(--line);
     border-radius:var(--radius);
-    padding:18px 18px 16px;
-    text-decoration:none;
-    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-    min-height:160px;
+    padding:1.25rem 1.25rem 1.1rem;
+    box-shadow:var(--shadow);
+    view-transition-class:card;
+    transition:border-color .2s, box-shadow .2s, translate .2s;
   }
-  .card:hover,.card:focus-visible{
-    transform:translateY(-2px);
-    border-color:var(--forest-2);
-    box-shadow:0 8px 24px rgba(30,42,74,.14);
-    outline:none;
+  .card::before{
+    /* 위쪽 포인트 선 */
+    content:"";position:absolute;inset:0 1.25rem auto;height:3px;border-radius:0 0 3px 3px;
+    background:var(--c);opacity:.0;transition:opacity .2s;
   }
-  .card-top{display:flex;align-items:center;gap:10px}
+  .card header{display:flex;align-items:center;gap:.8rem}
   .icon{
-    width:44px;height:44px;flex:none;border-radius:12px;
-    display:grid;place-items:center;font-size:23px;
-    background:var(--moss);
+    flex:none;width:2.75rem;height:2.75rem;border-radius:.9rem;
+    display:grid;place-items:center;font-size:1.4rem;
+    background:color-mix(in oklab, var(--c) 13%, var(--surface));
   }
-  .card h3{font-size:18px;margin:0;line-height:1.35;font-weight:700}
-  .card p{margin:0;color:var(--muted);font-size:16px;flex:1}
-  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  .card h3{font-size:1.125rem;line-height:1.4;font-weight:700;margin:0;text-wrap:balance}
+  .card h3 a{text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .card h3 a:focus-visible{outline:none}
+  .card p{margin:0;color:var(--muted);font-size:1rem;text-wrap:pretty}
+  .card footer{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding-top:.25rem}
   .tag{
-    font-size:14px;border-radius:6px;padding:2px 9px;
-    background:#ecebe6;color:#55534c;
+    font-size:.875rem;line-height:1.5;border-radius:.5rem;padding:.1rem .55rem;
+    background:var(--accent-soft);color:var(--accent);font-weight:500;
   }
-  .tag.ai{background:#f6e7cf;color:#8a5a12}
-  .credit{font-size:14px;color:var(--forest-2);font-weight:500}
-  .go{margin-left:auto;font-size:14px;color:var(--forest);font-weight:500}
+  .tag.web{background:color-mix(in oklab, var(--muted) 12%, var(--surface));color:var(--muted)}
+  .credit{font-size:.875rem;color:var(--c);font-weight:500}
+  .go{
+    margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;
+    font-size:.875rem;font-weight:700;color:var(--c);
+  }
+  .go svg{width:1rem;height:1rem;transition:translate .2s}
 
-  .empty{display:none;text-align:center;color:var(--muted);padding:48px 0}
+  .card:has(h3 a:hover),
+  .card:has(h3 a:focus-visible){
+    border-color:color-mix(in oklab, var(--c) 45%, var(--line));
+    box-shadow:var(--shadow-hover);
+  }
+  .card:has(h3 a:hover)::before,
+  .card:has(h3 a:focus-visible)::before{opacity:1}
+  .card:has(h3 a:focus-visible){outline:3px solid var(--c);outline-offset:3px}
+  .card:has(h3 a:hover) .go svg{translate:.15rem -.15rem}
+  @media (prefers-reduced-motion: no-preference){
+    .card:has(h3 a:hover){translate:0 -3px}
+  }
+
+  .empty{text-align:center;color:var(--muted);padding:4rem 0;font-size:1rem}
+
+  /* ── Filtering transitions ── */
+  ::view-transition{pointer-events:none}
+  ::view-transition-group(.card){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  ::view-transition-new(.card):only-child{animation:card-in .3s ease-out both}
+  ::view-transition-old(.card):only-child{animation:card-out .2s ease-in both}
+  @keyframes card-in{from{opacity:0;scale:.94}}
+  @keyframes card-out{to{opacity:0;scale:.94}}
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*){animation:none!important}
+  }
 
   /* ── Footer ── */
   .about{
-    margin-top:56px;padding:22px 0;border-top:1px solid var(--line);
-    color:var(--muted);font-size:15px;
+    margin-top:4rem;padding-block:1.5rem 2rem;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.9375rem;
   }
+  .about p{margin:0 0 .25rem}
+  .about a{color:var(--accent)}
   .copyright{
-    position:fixed;left:0;right:0;bottom:0;z-index:100;
-    background:#141c33;color:#d6dcea;
-    text-align:center;font-size:14px;padding:10px 12px;
+    position:fixed;inset:auto 0 0 0;z-index:100;
+    background:var(--navy-deep);color:#d6dcea;
+    text-align:center;font-size:.875rem;padding:.65rem .75rem;
   }
 
-  @media (max-width:560px){
-    header{padding:40px 0 32px}
-    .head-row{flex-direction:column;align-items:flex-start;gap:24px}
-    .qr{width:140px}
-    .grid{grid-template-columns:1fr}
-    .card{min-height:auto}
+  @media (max-width: 40rem){
+    .hero-row{flex-direction:column;align-items:flex-start}
+    .qr{width:9rem}
+    .group{margin-top:2.25rem}
   }
-  @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap head-row">
-    <div class="head-text">
-    <h1>이한주 코치의 코칭 도구 모음</h1>
-    <p class="lead">코칭 현장과 워크숍에서 직접 쓰려고 만든 웹 도구들입니다. 설치 없이 휴대폰이나 PC 브라우저에서 바로 열어 쓸 수 있습니다.</p>
-    <div class="stats" id="stats"></div>
+<header class="hero">
+  <div class="wrap hero-row">
+    <div class="hero-text">
+      <h1>이한주 코치의 코칭 도구 모음</h1>
+      <p class="lead">코칭 현장과 워크숍에서 직접 쓰려고 만든 웹 도구들입니다. 설치 없이 휴대폰이나 PC 브라우저에서 바로 열어 쓸 수 있습니다.</p>
+      <ul class="stats" id="stats"></ul>
     </div>
-    <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="이 페이지 QR코드"><path fill="#1e2a4a" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM20,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM19,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM21,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM0,11h1v1h-1zM3,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM27,12h1v1h-1zM0,13h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM0,14h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM2,15h1v1h-1zM4,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM0,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM2,17h1v1h-1zM4,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM9,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM13,19h1v1h-1zM17,19h1v1h-1zM21,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM12,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM28,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM27,28h1v1h-1z"/></svg><span>휴대폰으로 열기</span></div>
+    <figure class="qr">
+      <svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="이 페이지 QR코드"><path fill="#1e2a4a" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM20,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM19,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM21,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM0,11h1v1h-1zM3,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM27,12h1v1h-1zM0,13h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM0,14h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM2,15h1v1h-1zM4,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM14,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM0,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM2,17h1v1h-1zM4,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM9,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM13,19h1v1h-1zM17,19h1v1h-1zM21,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM12,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM28,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM27,28h1v1h-1z"/></svg>
+      <figcaption>휴대폰으로 열기</figcaption>
+    </figure>
   </div>
 </header>
 
-<div class="controls">
+<div class="toolbar">
   <div class="wrap">
-    <input class="search" id="q" type="search" placeholder="도구 이름이나 설명으로 찾기" aria-label="도구 검색">
-    <div class="chips" id="chips" role="group" aria-label="분류"></div>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="visually-hidden">도구 검색</label>
+      <input id="q" type="search" placeholder="도구 이름이나 설명으로 찾기" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분류 고르기"></div>
   </div>
 </div>
 
 <main class="wrap" id="main"></main>
-<p class="empty wrap" id="empty">찾는 도구가 없습니다. 다른 낱말로 검색해 보세요.</p>
+<p class="empty wrap" id="empty" hidden>찾는 도구가 없습니다. 다른 낱말로 검색해 보세요.</p>
+<p class="visually-hidden" id="live" aria-live="polite"></p>
 
-<div class="wrap about">
-  모든 도구는 이한주 코치가 만들었습니다. 페이스월은 에듀테크리더스 임혜연 님의 원작을 바탕으로 했습니다.<br>
-  문의: <a href="mailto:hannjoo@gmail.com">hannjoo@gmail.com</a>
-</div>
+<footer class="wrap about">
+  <p>모든 도구는 이한주 코치가 만들었습니다. 페이스월은 에듀테크리더스 임혜연 님의 원작을 바탕으로 했습니다.</p>
+  <p>문의: <a href="mailto:hannjoo@gmail.com">hannjoo@gmail.com</a></p>
+</footer>
 
 <div class="copyright">© Hannjoo Lee, KSC/PCC · hannjoo@gmail.com</div>
 
@@ -236,54 +355,79 @@ const SECTIONS = [
 ];
 
 const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 let active = 'all';
-
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let n = 0;
 
 function cardHTML(it){
-  return `<a class="card" href="${esc(it.url)}" target="_blank" rel="noopener">
-    <div class="card-top"><span class="icon" aria-hidden="true">${it.icon}</span><h3>${esc(it.title)}</h3></div>
-    <p>${esc(it.desc)}</p>
-    <div class="meta">
-      ${it.ai ? '<span class="tag ai">Claude 아티팩트</span>' : '<span class="tag">웹앱</span>'}
-      ${it.credit ? `<span class="credit">${esc(it.credit)}</span>` : ''}
-      <span class="go">열기 ↗</span>
-    </div>
-  </a>`;
+  const id = 'card-' + (++n);
+  it._id = id;
+  it._text = (it.title+' '+it.desc+' '+(it.credit||'')).toLowerCase();
+  return `<li data-card="${id}">
+    <article class="card" style="view-transition-name:${id}">
+      <header>
+        <span class="icon" aria-hidden="true">${it.icon}</span>
+        <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+      </header>
+      <p>${esc(it.desc)}</p>
+      <footer>
+        ${it.ai ? '<span class="tag">AI 연습실</span>' : '<span class="tag web">웹앱</span>'}
+        ${it.credit ? `<span class="credit">${esc(it.credit)}</span>` : ''}
+        <span class="go" aria-hidden="true">열기 ${ARROW}</span>
+      </footer>
+    </article>
+  </li>`;
 }
 
-function render(){
+function build(){
+  $('#main').innerHTML = SECTIONS.map(sec=>`
+    <section class="group" data-id="${sec.id}" aria-labelledby="h-${sec.id}">
+      <div class="group-head"><h2 id="h-${sec.id}">${sec.name}</h2><span class="count" data-count>${sec.items.length}개</span></div>
+      <p class="group-desc">${sec.desc}</p>
+      <ul class="grid">${sec.items.map(cardHTML).join('')}</ul>
+    </section>`).join('');
+}
+
+function applyFilter(){
   const q = $('#q').value.trim().toLowerCase();
   let shown = 0;
-  $('#main').innerHTML = SECTIONS.map(sec=>{
-    if(active!=='all' && active!==sec.id) return '';
-    const items = sec.items.filter(it=>!q || (it.title+' '+it.desc+' '+(it.credit||'')).toLowerCase().includes(q));
-    if(!items.length) return '';
-    shown += items.length;
-    return `<section id="${sec.id}">
-      <div class="sec-head"><h2>${sec.name}</h2><span class="count">${items.length}개</span></div>
-      <p class="sec-desc">${sec.desc}</p>
-      <div class="grid">${items.map(cardHTML).join('')}</div>
-    </section>`;
-  }).join('');
-  $('#empty').style.display = shown ? 'none' : 'block';
+  for(const sec of SECTIONS){
+    const el = document.querySelector(`.group[data-id="${sec.id}"]`);
+    let c = 0;
+    for(const it of sec.items){
+      const ok = (active==='all' || active===sec.id) && (!q || it._text.includes(q));
+      el.querySelector(`[data-card="${it._id}"]`).hidden = !ok;
+      if(ok) c++;
+    }
+    el.hidden = c===0;
+    el.querySelector('[data-count]').textContent = c + '개';
+    shown += c;
+  }
+  $('#empty').hidden = shown>0;
+  $('#live').textContent = shown ? `도구 ${shown}개가 보입니다.` : '찾는 도구가 없습니다.';
+}
+
+function update(){
+  if(document.startViewTransition) document.startViewTransition(applyFilter);
+  else applyFilter();
 }
 
 function init(){
-  const total = SECTIONS.reduce((n,s)=>n+s.items.length,0);
-  const ai = SECTIONS.reduce((n,s)=>n+s.items.filter(i=>i.ai).length,0);
-  $('#stats').innerHTML = `<span><b>${total}</b>개 도구</span><span><b>${SECTIONS.length}</b>개 분류</span><span><b>${ai}</b>개 AI 연습실</span>`;
+  build();
+  const total = SECTIONS.reduce((a,s)=>a+s.items.length,0);
+  const ai = SECTIONS.reduce((a,s)=>a+s.items.filter(i=>i.ai).length,0);
+  $('#stats').innerHTML = `<li><b>${total}</b>개 도구</li><li><b>${SECTIONS.length}</b>개 분류</li><li><b>${ai}</b>개 AI 연습실</li>`;
 
   const chips = [{id:'all',name:'전체'}, ...SECTIONS.map(s=>({id:s.id,name:s.name}))];
-  $('#chips').innerHTML = chips.map(c=>`<button class="chip" data-id="${c.id}" aria-pressed="${c.id==='all'}">${c.name}</button>`).join('');
+  $('#chips').innerHTML = chips.map(c=>`<button type="button" class="chip" data-id="${c.id}" aria-pressed="${c.id==='all'}">${c.name}</button>`).join('');
   $('#chips').addEventListener('click',e=>{
-    const b = e.target.closest('.chip'); if(!b) return;
+    const b = e.target.closest('.chip'); if(!b || b.dataset.id===active) return;
     active = b.dataset.id;
-    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
-    render();
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    update();
   });
-  $('#q').addEventListener('input',render);
-  render();
+  let t; $('#q').addEventListener('input',()=>{clearTimeout(t); t=setTimeout(update,120)});
 }
 init();
 </script>
